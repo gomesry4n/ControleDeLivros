@@ -1,0 +1,29 @@
+﻿@model ControleDeLivros.Models.Livro
+
+<h1>Editar Livro</h1>
+<form asp-action="Edit" method="post" class="form-control">
+	<input type="hidden" asp-for="Id" />
+	<div>
+		<label asp-for="Titulo" class="fw-bold text-primary"></label>
+		<input asp-for="Titulo" class="form-control" required />
+	</div>
+	<div>
+		<label asp-for="Autor" class="fw-bold text-primary"></label>
+		<input asp-for="Autor" class="form-control" required />
+	</div>
+	<div>
+		<label asp-for="AnoPublicacao" class="fw-bold text-primary"></label>
+		<input asp-for="AnoPublicacao" type="number" class="form-control" required />
+	</div>
+	<div>
+		<label asp-for="Estoque" class="fw-bold text-primary"></label>
+		<input asp-for="Estoque" type="number" class="form-control" required />
+	</div>
+	<div>
+		<label asp-for="CategoriaId" class="text-primary fw-bold">Categoria</label>
+		<select asp-for="CategoriaId" class="form-control" asp-items="ViewBag.CategoriaId"></select>
+	</div>
+	<br />
+	<button type="submit" class="btn btn-primary">Salvar Alterações</button>
+	<a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</form>

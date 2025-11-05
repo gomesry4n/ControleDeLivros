@@ -1,0 +1,34 @@
+﻿@model ControleDeLivros.Models.Livro
+
+<h1>Adicionar Livro</h1>
+<br />
+<form class="form-control" asp-action="Create" method="post">
+    <div>
+        <label asp-for="Titulo" class="text-primary fw-bold">Título</label>
+        <input asp-for="Titulo" class="form-control" required />
+    </div>
+
+    <div>
+        <label asp-for="Autor" class="text-primary fw-bold">Autor</label>
+        <input asp-for="Autor" class="form-control" required />
+    </div>
+
+    <div>
+        <label asp-for="AnoPublicacao" class="text-primary fw-bold">Ano de Publicação</label>
+        <input asp-for="AnoPublicacao" type="number" class="form-control" required />
+    </div>
+
+    <div>
+        <label asp-for="Estoque" class="text-primary fw-bold">Estoque</label>
+        <input asp-for="Estoque" type="number" class="form-control" required />
+    </div>
+
+    <div>
+        <label asp-for="CategoriaId" class="text-primary fw-bold">Categoria</label>
+        <select asp-for="CategoriaId" class="form-control" asp-items="ViewBag.CategoriaId"></select>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+</form>
